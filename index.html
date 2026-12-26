@@ -6,6 +6,9 @@
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon_io (1)/favicon-16x16.png">
     <link rel="manifest" href="./favicon_io (1)/site.webmanifest">
     <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Italianno&family=Noto+Serif+SC:wght@200..900&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,13 +20,14 @@
 </head>
 <body>
     <!-- Navbar -->
+
 <nav class="navbar">
     <img class="brand-logo" src="./icon/logo.PNG" alt="FITSnHER Logo">
+
     <a href="index.html" class="brand">
         <span class="brand-main">
-            FITS<span class="brand-n"> n </span>HER
+            FITS<span class="brand-n">n</span>HER
         </span>
-        <!-- <span class="brand-tagline">YOUR STYLE. YOUR CONFIDENCE.</span> -->
     </a>
 
     <button class="menu-toggle" id="menuToggle"
@@ -44,51 +48,219 @@
     </ul>
 
     <div class="nav-icons">
-        <a href="login.html" aria-label="Account">
-            <i class="bi bi-person"></i>
-        </a>
+
+        <!-- Firebase Account Button -->
+         <!-- <img class="" src="./icon/download (1).jpe" alt=""> -->
+        <button type="button" id="accountBtn"
+            class="account-btn" aria-label="Account">
+            <img class="login" src="./icon/login.jpeg" alt="">
+        </button>
 
         <a href="cart.html" aria-label="Shopping cart">
             <i class="bi bi-bag"></i>
         </a>
-    </div>
 
+        <button
+            class="theme-toggle" id="themeToggle"
+            aria-label="Switch to dark mode">
+            <i class="bi bi-moon-fill" id="themeIcon"></i>
+        </button>
+
+    </div>
 </nav>
 
 
-<!-- HERO SECTION -->
+<!-- ACCOUNT POPUP -->
+<div class="account-overlay" id="accountOverlay">
 
-<section class="hero">
+    <div class="account-popup">
 
-    <!-- LEFT SMALL IMAGES -->
-    <div class="hero-small-images">
+        <button type="button" class="account-close"
+            id="accountClose">&times;</button>
 
-        <img src="./images/fashion1.png" alt="Fashion style">
+        <h2 id="accountTitle">Welcome Back!</h2>
 
-        <img src="./images/fashion2.png" alt="Fashion collection">
+        <p id="accountDescription">
+            Login to continue shopping with FITSnHER.
+        </p>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm">
+
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail"
+                placeholder="Enter your email" required>
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword"
+                placeholder="Enter your password" required>
+
+            <button type="submit" class="account-submit">
+                Login
+            </button>
+
+            <p class="account-switch">
+                Don't have an account?
+                <a href="#" id="showRegister">Create Account</a>
+            </p>
+
+        </form>
+
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="hidden">
+
+            <label for="registerName">Full Name</label>
+            <input type="text" id="registerName"
+                placeholder="Enter your full name" required>
+
+            <label for="registerEmail">Email Address</label>
+            <input type="email" id="registerEmail"
+                placeholder="Enter your email" required>
+
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword"
+                placeholder="Create a password" minlength="6" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                placeholder="Confirm your password" minlength="6" required>
+
+            <button type="submit" class="account-submit">
+                Create Account
+            </button>
+
+            <p class="account-switch">
+                Already have an account?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+
+        </form>
+
+        <p id="accountMessage" role="status"></p>
 
     </div>
 
-    <!-- MAIN HERO IMAGE -->
-    <div class="hero-main">
+</div>
 
-        <img src="./images/fashion-main.jpg" alt="Fits n Her fashion collection">
 
-        <div class="hero-content">
+<!-- FITS N HER HERO SECTION -->
 
-            <p class="hero-subtitle">DISCOVER YOUR STYLE</p>
+<section class="fn-hero">
 
-            <h1>
-                Style That Speaks.
-                <span>Confidence That Shines.</span>
-            </h1>
+    <!-- LEFT CONTENT -->
+    <div class="fn-hero-content">
 
-            <p class="hero-description">
-                Discover beautiful clothing, elegant shoes
-                and stylish bags that express your personality.
-            </p>
+        <p class="fn-hero-label">STYLE MEETS CONFIDENCE</p>
 
-            <a href="shop.html" class="hero-btn">SHOP NOW</a>
+        <h1>
+            Modern Fashion
+            <span>For Every You.</span>
+        </h1>
+
+        <p class="fn-hero-description">
+            Discover beautiful clothing, stylish shoes,
+            elegant bags and accessories. Find your style
+            and express your confidence with FITS n HER.
+        </p>
+
+        <div class="fn-hero-buttons">
+
+            <a href="shop.html" class="fn-shop-btn">
+                Shop Now <i class="bi bi-arrow-right"></i>
+            </a>
+
+            <a href="shop.html" class="fn-watch-btn">
+                <i class="bi bi-play-circle-fill"></i>
+                Explore Collection
+            </a>
+
+        </div>
+
+        <!-- BENEFITS -->
+        <div class="fn-benefits">
+
+            <div class="fn-benefit">
+                <i class="bi bi-truck"></i>
+                <span>Quality Products</span>
+            </div>
+
+            <div class="fn-benefit">
+                <i class="bi bi-shield-check"></i>
+                <span>Secure Shopping</span>
+            </div>
+
+            <div class="fn-benefit">
+                <i class="bi bi-headset"></i>
+                <span>Customer Support</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT IMAGE CAROUSEL -->
+    <div class="fn-hero-visual">
+
+        <!-- IMAGE SLIDER -->
+        <div class="fn-slider">
+
+            <div class="fn-slider-track" id="fnSliderTrack">
+
+                <div class="fn-slide">
+                    <img src="./images/fashion-main.png"
+                         alt="FITS n HER fashion collection">
+                </div>
+
+                <div class="fn-slide">
+                    <img src="./images/fashion1.png"
+                         alt="Elegant fashion collection">
+                </div>
+
+                <div class="fn-slide">
+                    <img src="./images/fashion-assis1.png"
+                         alt="Stylish women's clothing">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- DECORATIVE TEXT -->
+        <div class="fn-floating-text">
+            <span>YOUR STYLE.</span>
+            <h3>Your Confidence.</h3>
+        </div>
+
+        <!-- PREVIOUS BUTTON -->
+        <button class="fn-arrow fn-prev"
+                id="fnPrev"
+                aria-label="Previous image">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <!-- NEXT BUTTON -->
+        <button class="fn-arrow fn-next"
+                id="fnNext"
+                aria-label="Next image">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <!-- SLIDER DOTS -->
+        <div class="fn-slider-dots" id="fnSliderDots">
+
+            <button class="fn-dot active"
+                    data-slide="0"
+                    aria-label="Show image 1"></button>
+
+            <button class="fn-dot"
+                    data-slide="1"
+                    aria-label="Show image 2"></button>
+
+            <button class="fn-dot"
+                    data-slide="2"
+                    aria-label="Show image 3"></button>
 
         </div>
 
@@ -96,6 +268,341 @@
 
 </section>
 
-<script src="script/script.js"></script>
+
+<!-- =========================================
+     FITSnHER SHOP CATEGORIES
+========================================= -->
+
+<section class="fn-categories" id="categories">
+
+    <div class="fn-section-heading">
+        <span>EXPLORE FITSnHER</span>
+        <h2>Shop By Category</h2>
+        <p>Everything you need to complete your look.</p>
+    </div>
+
+    <div class="fn-category-grid">
+
+        <a href="clothing.html" class="fn-category-card">
+            <img src="./dresses/dress2.jpg"
+                 alt="Women's clothing collection">
+
+            <div class="fn-category-info">
+                <h3>Clothing</h3>
+                <span>Explore Now <i class="bi bi-arrow-right"></i></span>
+            </div>
+        </a>
+
+        <a href="shoes.html" class="fn-category-card">
+            <img src="./images/category-shoes.jpg"
+                 alt="Women's shoe collection">
+
+            <div class="fn-category-info">
+                <h3>Shoes</h3>
+                <span>Explore Now <i class="bi bi-arrow-right"></i></span>
+            </div>
+        </a>
+
+        <a href="bags.html" class="fn-category-card">
+            <img src="./images/category-bags.jpg"
+                 alt="Women's handbag collection">
+
+            <div class="fn-category-info">
+                <h3>Bags</h3>
+                <span>Explore Now <i class="bi bi-arrow-right"></i></span>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FEATURED PRODUCTS
+========================================= -->
+
+<section class="fn-featured" id="featured">
+
+    <div class="fn-section-heading">
+        <span>OUR SELECTION</span>
+        <h2>Featured Products</h2>
+        <p>Discover some of our favourite picks.</p>
+    </div>
+
+    <div class="fn-product-grid">
+
+        <!-- PRODUCT 1 -->
+        <div class="fn-product-card">
+
+            <div class="fn-product-image">
+                <span class="fn-product-tag">Popular</span>
+
+                <img src="./dresses/a-i-o1.jpg"
+                     alt="Elegant women's dress">
+            </div>
+
+            <div class="fn-product-details">
+                <span>Clothing</span>
+                <h3>Elegant Fashion Dress</h3>
+                <p class="fn-price">GH₵ 250.00</p>
+
+                <a href="clothing.html" class="fn-product-link">
+                    View Product
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+        <div class="fn-product-card">
+
+            <div class="fn-product-image">
+                <span class="fn-product-tag">New</span>
+
+                <img src="./images/product2.jpg"
+                     alt="Stylish women's shoes">
+            </div>
+
+            <div class="fn-product-details">
+                <span>Shoes</span>
+                <h3>Classic Fashion Shoes</h3>
+                <p class="fn-price">GH₵ 180.00</p>
+
+                <a href="shoes.html" class="fn-product-link">
+                    View Product
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+        <div class="fn-product-card">
+
+            <div class="fn-product-image">
+                <span class="fn-product-tag">Trending</span>
+
+                <img src="./images/product3.jpg"
+                     alt="Beautiful women's handbag">
+            </div>
+
+            <div class="fn-product-details">
+                <span>Bags</span>
+                <h3>Elegant Everyday Bag</h3>
+                <p class="fn-price">GH₵ 220.00</p>
+
+                <a href="bags.html" class="fn-product-link">
+                    View Product
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 4 -->
+        <div class="fn-product-card">
+
+            <div class="fn-product-image">
+                <span class="fn-product-tag">Popular</span>
+
+                <img src="./images/product4.jpg"
+                     alt="Stylish women's outfit">
+            </div>
+
+            <div class="fn-product-details">
+                <span>Clothing</span>
+                <h3>Chic Casual Outfit</h3>
+                <p class="fn-price">GH₵ 200.00</p>
+
+                <a href="clothing.html" class="fn-product-link">
+                    View Product
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="fn-view-all">
+        <a href="shop.html">
+            View All Products <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+</section>
+
+
+<!-- FITSnHER FOOTER -->
+<footer class="fits-footer">
+
+    <!-- Top Search Bar -->
+    <div class="fits-footer-search">
+        <form action="shop.html" method="GET">
+            <input
+                type="search"
+                name="search"
+                placeholder="Search this site..."
+                aria-label="Search products"
+            >
+
+            <button type="submit" aria-label="Search">
+                <i class="bi bi-search"></i>
+            </button>
+        </form>
+    </div>
+
+
+    <!-- Main Footer Content -->
+    <div class="fits-footer-main">
+
+        <!-- Brand and Social Media -->
+        <div class="fits-footer-brand">
+            <!-- <a href="index.html" class="brand">
+                <span class="brand-main">
+                    FITS<span class="brand-n">n</span>HER
+                </span>
+            </a> -->
+            <a href="index.html" class="fits-footer-logo">
+                FITS<span>n</span>HER
+            </a>
+
+            <p class="fits-footer-description">
+                Your destination for stylish clothing,
+                beautiful shoes and elegant bags.
+                Discover your style and wear your confidence.
+            </p>
+
+            <h4>Follow us on social media</h4>
+
+            <div class="fits-footer-socials">
+
+                <a href="#" aria-label="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="TikTok">
+                    <i class="bi bi-tiktok"></i>
+                </a>
+
+                <a href="#" aria-label="WhatsApp">
+                    <i class="bi bi-whatsapp"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Products -->
+        <div class="fits-footer-column">
+            <h3>Products</h3>
+
+            <ul>
+                <li><a href="shop.html">All Products</a></li>
+                <li><a href="clothing.html">Clothing</a></li>
+                <li><a href="shoes.html">Shoes</a></li>
+                <li><a href="bags.html">Bags</a></li>
+                <li><a href="accessories.html">Accessories</a></li>
+                <li><a href="shop.html">New Arrivals</a></li>
+            </ul>
+        </div>
+
+
+        <!-- Services -->
+        <div class="fits-footer-column">
+            <h3>Services</h3>
+
+            <ul>
+                <li><a href="shop.html">Online Shopping</a></li>
+                <li><a href="shipping.html">Delivery</a></li>
+                <li><a href="returns.html">Returns & Exchanges</a></li>
+                <li><a href="contact.html">Customer Support</a></li>
+            </ul>
+        </div>
+
+
+        <!-- Help -->
+        <div class="fits-footer-column">
+            <h3>Help</h3>
+
+            <ul>
+                <li><a href="faq.html">FAQs</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms & Conditions</a></li>
+                <li><a href="shipping.html">Shipping Information</a></li>
+            </ul>
+        </div>
+
+
+        <!-- Contact -->
+        <div class="fits-footer-column fits-footer-contact">
+            <h3>Contact</h3>
+
+            <p class="fits-footer-address">
+                Ghana
+            </p>
+
+            <a href="mailto:info@fitsnher.com">
+                <i class="bi bi-envelope"></i>
+                info@fitsnher.com
+            </a>
+
+            <a href="tel:+233XXXXXXXXX">
+                <i class="bi bi-telephone"></i>
+                +233 XX XXX XXXX
+            </a>
+
+            <a href="#">
+                <i class="bi bi-chat-dots"></i>
+                Chat with us
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- Payment Methods -->
+    <div class="fits-footer-payment">
+
+        <span>Secure Payment Methods</span>
+
+        <div class="fits-payment-options">
+            <span class="payment-card">VISA</span>
+            <span class="payment-card">Mastercard</span>
+            <span class="payment-card">AMEX</span>
+            <span class="payment-card">Mobile Money</span>
+        </div>
+
+    </div>
+
+
+    <!-- Bottom Navigation -->
+    <div class="fits-footer-bottom">
+
+        <p>
+            &copy; 2026 FITSnHER. All rights reserved.
+        </p>
+
+        <div class="fits-footer-bottom-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About Us</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script type="module" src="/script/script.js"></script>
+<!-- <script src="script/script.js"></script> -->
 </body>
 </html>
